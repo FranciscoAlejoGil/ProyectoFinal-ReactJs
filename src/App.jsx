@@ -6,7 +6,7 @@ import { CarritoProvider } from "./context.jsx";
 function App() {
   
   return (
-    <BrowserRouter>
+    <BrowserRouter basename="/ProyectoFinal-ReactJs">
       <CarritoProvider>
         <Header/>
         <Main/>
