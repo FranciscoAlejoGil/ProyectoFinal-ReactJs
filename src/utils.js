@@ -1,6 +1,11 @@
 import { collection, getDocs, getFirestore, query, where, doc, getDoc, addDoc, serverTimestamp } from "firebase/firestore"
 import { app } from "./firebase"
 
+export const resolveImage = (path) => {
+    if (!path) return path
+    return `${import.meta.env.BASE_URL}${path.replace(/^(\.\.\/)+/, "")}`
+}
+
 export const getProducts = () => {
 
     const db = getFirestore(app)

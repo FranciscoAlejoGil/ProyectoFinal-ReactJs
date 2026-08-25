@@ -1,6 +1,7 @@
 import { useContext } from "react"
 import Contador from "./Contador"
 import { contexto } from "../context"
+import { resolveImage } from "../utils"
 import Swal from "sweetalert2"
 function ItemDetail ({product}) {
 
@@ -25,7 +26,7 @@ function ItemDetail ({product}) {
                 <p className="g-4 mb-4 font-bold leading-none tracking-tight text-zinc-200 lg:text-xl">{product.descripcion}</p>
                 <Contador product={product} handleConfirm={handleConfirm}/>
             </div>  
-            <img className="s:max-w-xxs md:max-w-xs lg:max-w-s" src={product.imagen} alt={product.nombre} />
+            <img className="s:max-w-xxs md:max-w-xs lg:max-w-s" src={resolveImage(product.imagen)} alt={product.nombre} />
         </div>
     )
 }
